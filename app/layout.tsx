@@ -5,8 +5,6 @@ import { OfflineNotice } from "@/components/pwa/OfflineNotice";
 import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
 import { AppShell } from "@/components/AppShell";
 import { ProviderFooter } from "@/components/ProviderFooter";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -56,18 +54,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${plexSans.variable} ${fraunces.variable} ${plexMono.variable} h-full antialiased`}
-      // The theme script below may add the "dark" class before React hydrates.
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="min-h-full bg-stone-50 text-stone-900">
         <AppShell>
           <OfflineNotice />
           <div className="flex flex-1 flex-col">{children}</div>
           <footer className="flex flex-wrap items-center justify-center gap-4 px-4 pb-8 print:hidden">
-            <ThemeToggle />
             <ProviderFooter />
           </footer>
         </AppShell>

@@ -29,7 +29,6 @@ ResuFit compares your resume with a job description and helps you improve your a
   </tr>
   <tr>
     <td><img src="docs/screenshots/tracker.png" alt="Application tracker with statuses and follow-ups"><br><sub>Application tracker</sub></td>
-    <td><img src="docs/screenshots/dark.png" alt="ResuFit home page in dark mode"><br><sub>Dark mode</sub></td>
   </tr>
 </table>
 
@@ -60,7 +59,6 @@ Screenshots use the fictional sample resume and jobs, with AI responses mocked.
 - History of the ten most recent analyses and comparisons, searchable by role, company, or file.
 - Your data page (`/data`): back up everything to a JSON file, restore it on another browser or device (merge or replace), or delete everything at once.
 - Installable app (manifest, icons, service worker). Home, tracker, history, data, and learning plan work offline; AI features need a connection, and AI requests are never cached.
-- Light, dark, or system theme, applied before the page paints. Printed resumes always stay light.
 
 ## Privacy
 
@@ -131,7 +129,7 @@ npm run build
 npm run e2e
 ```
 
-Unit tests use Vitest. End-to-end tests use Playwright with Chromium and axe-core accessibility scans in light and dark mode, plus 375px mobile-width checks and offline (service worker) tests. The browser tests mock `/api/extract`, `/api/analyze`, `/api/compare`, `/api/rewrite`, `/api/cover-letter`, and `/api/interview-prep`; `/api/resume` stays real, so the checked-in PDF and DOCX fixtures exercise document parsing without an AI provider. The fixtures are generated from `lib/samples.ts` with `python e2e/generate-fixtures.py`.
+Unit tests use Vitest. End-to-end tests use Playwright with Chromium and axe-core accessibility scans, plus 375px mobile-width checks and offline (service worker) tests. The browser tests mock `/api/extract`, `/api/analyze`, `/api/compare`, `/api/rewrite`, `/api/cover-letter`, and `/api/interview-prep`; `/api/resume` stays real, so the checked-in PDF and DOCX fixtures exercise document parsing without an AI provider. The fixtures are generated from `lib/samples.ts` with `python e2e/generate-fixtures.py`.
 
 Regenerate the README screenshots with `npm run screenshots`. CI runs validation and end-to-end tests on Node.js 24 without AI-provider secrets.
 
