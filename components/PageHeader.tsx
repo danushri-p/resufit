@@ -11,12 +11,18 @@ interface PageHeaderProps {
   className?: string;
 }
 
+/** Editorial page heading: a serif title over a double rule, like the top of a resume. */
 export function PageHeader({ title, description, actions, className }: PageHeaderProps) {
   return (
-    <header className={`flex flex-wrap items-end justify-between gap-4 ${className ?? ""}`}>
-      <div className="min-w-0 space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">{title}</h1>
-        {description && <p className="text-stone-600">{description}</p>}
+    <header
+      className={`flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-double border-stone-300 pb-5 ${className ?? ""}`}
+    >
+      <div className="min-w-0 space-y-2">
+        <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-stone-900 sm:text-5xl">
+          {title}
+          <span aria-hidden="true" className="text-indigo-600">.</span>
+        </h1>
+        {description && <p className="max-w-2xl text-stone-600">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>

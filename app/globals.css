@@ -7,10 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --font-display: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display);
+  --font-display: var(--font-fraunces), Georgia, serif;
   --animate-float: float 7s ease-in-out infinite;
   --animate-rise: rise 0.5s ease-out both;
   @keyframes float {
@@ -61,89 +61,106 @@
 }
 
 /*
- * Light palette: cool lavender-grey surfaces with an indigo/violet primary.
- * The stone ramp is remapped to cool slate tones so every existing stone-* class follows the new look.
+ * Burgundy + champagne: ivory and warm-grey neutrals, burgundy only on accents (gold in dark mode).
+ * The stone ramp is remapped to the warm greys and the indigo ramp to burgundy,
+ * so every existing stone-* and indigo-* class follows the look.
  */
 :root {
-  --background: oklch(0.974 0.007 274);
-  --foreground: oklch(0.208 0.042 265.755);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.208 0.042 265.755);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.208 0.042 265.755);
-  --primary: oklch(0.511 0.262 276.966);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.962 0.018 272.314);
-  --secondary-foreground: oklch(0.359 0.144 278.697);
-  --muted: oklch(0.968 0.007 274);
-  --muted-foreground: oklch(0.446 0.043 257.281);
-  --accent: oklch(0.962 0.018 272.314);
-  --accent-foreground: oklch(0.359 0.144 278.697);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.925 0.012 274);
-  --input: oklch(0.89 0.015 274);
-  --ring: oklch(0.585 0.233 277.117);
-  --chart-1: oklch(0.585 0.233 277.117);
-  --chart-2: oklch(0.715 0.143 215.221);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.723 0.219 149.579);
-  --chart-5: oklch(0.637 0.237 25.331);
-  --radius: 0.75rem;
-  /* The sidebar stays deep navy in both themes. */
-  --sidebar: oklch(0.205 0.05 276);
-  --sidebar-foreground: oklch(0.86 0.025 274);
-  --sidebar-primary: oklch(0.37 0.12 278);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.28 0.07 277);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.785 0.115 274.713);
+  --background: #FBF8F3;
+  --foreground: #2E2626;
+  --card: #FFFFFF;
+  --card-foreground: #2E2626;
+  --popover: #FFFFFF;
+  --popover-foreground: #2E2626;
+  --primary: #7A1F2B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4EFE8;
+  --secondary-foreground: #2E2626;
+  --muted: #F4EFE8;
+  --muted-foreground: #62585A;
+  --accent: #F8F2E7;
+  --accent-foreground: #7A1F2B;
+  --destructive: #B42318;
+  --border: #E8E1D8;
+  --input: #D6CCC2;
+  --ring: #7A1F2B;
+  --chart-1: #7A1F2B;
+  --chart-2: #E3CB97;
+  --chart-3: #62585A;
+  --chart-4: #4F7A5C;
+  --chart-5: #B5525E;
+  --radius: 0.625rem;
+  /* Panel used by the phone menu. */
+  --sidebar: #F4EFE8;
+  --sidebar-foreground: #4E4547;
+  --sidebar-primary: #7A1F2B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0E2C4;
+  --sidebar-accent-foreground: #2E2626;
+  --sidebar-border: #E8E1D8;
+  --sidebar-ring: #7A1F2B;
+  --highlight: #F0E2C4;
+  --hard-shadow: 0 1px 2px rgb(46 38 38 / 0.05), 0 8px 24px -12px rgb(46 38 38 / 0.18);
 
-  --color-stone-50: oklch(97.4% 0.007 274);
-  --color-stone-100: oklch(96.2% 0.009 272);
-  --color-stone-200: oklch(92.5% 0.012 274);
-  --color-stone-300: oklch(86.9% 0.022 262);
-  --color-stone-400: oklch(70.4% 0.04 256.788);
-  --color-stone-500: oklch(51.5% 0.046 257.417);
-  --color-stone-600: oklch(44.6% 0.043 257.281);
-  --color-stone-700: oklch(37.2% 0.044 257.287);
-  --color-stone-800: oklch(27.9% 0.041 260.031);
-  --color-stone-900: oklch(20.8% 0.042 265.755);
-  --color-stone-950: oklch(12.9% 0.042 264.695);
+  --color-stone-50: #FBF8F3;
+  --color-stone-100: #F4EFE8;
+  --color-stone-200: #E8E1D8;
+  --color-stone-300: #D6CCC2;
+  --color-stone-400: #A89E98;
+  --color-stone-500: #7A706F;
+  --color-stone-600: #62585A;
+  --color-stone-700: #4E4547;
+  --color-stone-800: #3D3436;
+  --color-stone-900: #2E2626;
+  --color-stone-950: #1F1919;
+
+  --color-indigo-50: #F8F2E7;
+  --color-indigo-100: #F0E2C4;
+  --color-indigo-200: #E3CB97;
+  --color-indigo-300: #C99A8F;
+  --color-indigo-400: #B5525E;
+  --color-indigo-500: #962F3C;
+  --color-indigo-600: #7A1F2B;
+  --color-indigo-700: #6A1A25;
+  --color-indigo-800: #57151E;
+  --color-indigo-900: #431018;
+  --color-indigo-950: #2C0A10;
 }
 
 .dark {
-  --background: oklch(0.165 0.028 268);
-  --foreground: oklch(0.968 0.007 250);
-  --card: oklch(0.205 0.032 268);
-  --card-foreground: oklch(0.968 0.007 250);
-  --popover: oklch(0.205 0.032 268);
-  --popover-foreground: oklch(0.968 0.007 250);
-  --primary: oklch(0.73 0.14 277);
-  --primary-foreground: oklch(0.2 0.06 274);
-  --secondary: oklch(0.257 0.09 281.288);
-  --secondary-foreground: oklch(0.93 0.034 272.788);
-  --muted: oklch(0.235 0.032 268);
-  --muted-foreground: oklch(0.73 0.03 260);
-  --accent: oklch(0.257 0.09 281.288);
-  --accent-foreground: oklch(0.93 0.034 272.788);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.673 0.182 276.935);
-  --chart-1: oklch(0.673 0.182 276.935);
-  --chart-2: oklch(0.789 0.154 211.53);
-  --chart-3: oklch(0.828 0.189 84.429);
-  --chart-4: oklch(0.792 0.209 151.711);
-  --chart-5: oklch(0.704 0.191 22.216);
-  --sidebar: oklch(0.185 0.032 268);
-  --sidebar-foreground: oklch(0.86 0.025 274);
-  --sidebar-primary: oklch(0.33 0.1 278);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.26 0.05 274);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.785 0.115 274.713);
+  --background: #241A1C;
+  --foreground: #F3EEEC;
+  --card: #2E2224;
+  --card-foreground: #F3EEEC;
+  --popover: #2E2224;
+  --popover-foreground: #F3EEEC;
+  --primary: #E3CB97;
+  --primary-foreground: #241A1C;
+  --secondary: #3A2D2F;
+  --secondary-foreground: #F3EEEC;
+  --muted: #2E2224;
+  --muted-foreground: #C5B9B9;
+  --accent: #3A2D2F;
+  --accent-foreground: #E3CB97;
+  --destructive: #F28B82;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #E3CB97;
+  --chart-1: #E3CB97;
+  --chart-2: #B5525E;
+  --chart-3: #C5B9B9;
+  --chart-4: #8FBF9A;
+  --chart-5: #F0E2C4;
+  --sidebar: #2E2224;
+  --sidebar-foreground: #DCD2D0;
+  --sidebar-primary: #E3CB97;
+  --sidebar-primary-foreground: #241A1C;
+  --sidebar-accent: #3A2D2F;
+  --sidebar-accent-foreground: #F3EEEC;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #E3CB97;
+  --highlight: #5C4A2C;
+  --hard-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.45);
 }
 
 @layer base {
@@ -155,6 +172,38 @@
   }
   html {
     @apply font-sans;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--foreground);
+  }
+}
+
+/* Paper grain on every screen. Screen only, so printed resumes stay plain. */
+@media screen {
+  body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.38 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  /* A highlighter stroke behind inline text. */
+  .marker {
+    background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+    padding-inline: 0.1em;
+  }
+  /* The flat offset shadow of a sheet lying on a desk. */
+  .sheet {
+    box-shadow: var(--hard-shadow);
+  }
+  /* Ruled notebook lines. */
+  .ruled {
+    background-image: repeating-linear-gradient(transparent 0 1.95rem, color-mix(in oklch, var(--border) 70%, transparent) 1.95rem 2rem);
   }
 }
 
@@ -168,19 +217,18 @@
     color-scheme: dark;
     /* Slightly brighter than the shadcn default so red text passes 4.5:1 on its tint. */
     --destructive: oklch(0.76 0.17 22.216);
-    --color-white: oklch(20.5% 0.032 268);
-    --color-stone-50: oklch(16.5% 0.028 268);
-    --color-stone-100: oklch(22.5% 0.032 268);
-    --color-stone-200: oklch(28.5% 0.035 268);
-    --color-stone-300: oklch(37% 0.04 266);
-    --color-stone-400: oklch(45% 0.04 262);
-    /* 500 is the pivot of the mirror; use 400 so muted text stays at 4.5:1 on dark surfaces. */
-    --color-stone-500: oklch(72% 0.03 260);
-    --color-stone-600: oklch(72% 0.03 260);
-    --color-stone-700: oklch(86.9% 0.02 260);
-    --color-stone-800: oklch(92.5% 0.013 260);
-    --color-stone-900: oklch(96.8% 0.007 250);
-    --color-stone-950: oklch(98.4% 0.003 250);
+    --color-white: #2E2224;
+    --color-stone-50: #241A1C;
+    --color-stone-100: #2E2224;
+    --color-stone-200: #3A2D2F;
+    --color-stone-300: #4A3B3D;
+    --color-stone-400: #5E4F51;
+    --color-stone-500: #C5B9B9;
+    --color-stone-600: #C5B9B9;
+    --color-stone-700: #DCD2D0;
+    --color-stone-800: #E8E0DE;
+    --color-stone-900: #F3EEEC;
+    --color-stone-950: #FAF7F6;
     --color-slate-50: oklch(12.9% 0.042 264.695);
     --color-slate-100: oklch(20.8% 0.042 265.755);
     --color-slate-200: oklch(27.9% 0.041 260.031);
@@ -192,17 +240,17 @@
     --color-slate-800: oklch(92.9% 0.013 255.508);
     --color-slate-900: oklch(96.8% 0.007 247.896);
     --color-slate-950: oklch(98.4% 0.003 247.858);
-    --color-indigo-50: oklch(25.7% 0.09 281.288);
-    --color-indigo-100: oklch(35.9% 0.144 278.697);
-    --color-indigo-200: oklch(39.8% 0.195 277.366);
-    --color-indigo-300: oklch(45.7% 0.24 277.023);
-    --color-indigo-400: oklch(51.1% 0.262 276.966);
-    --color-indigo-500: oklch(58.5% 0.233 277.117);
-    --color-indigo-600: oklch(67.3% 0.182 276.935);
-    --color-indigo-700: oklch(78.5% 0.115 274.713);
-    --color-indigo-800: oklch(87% 0.065 274.039);
-    --color-indigo-900: oklch(93% 0.034 272.788);
-    --color-indigo-950: oklch(96.2% 0.018 272.314);
+    --color-indigo-50: #33282A;
+    --color-indigo-100: #3E3029;
+    --color-indigo-200: #5C4A2C;
+    --color-indigo-300: #8A7448;
+    --color-indigo-400: #B39A66;
+    --color-indigo-500: #CDB27E;
+    --color-indigo-600: #E3CB97;
+    --color-indigo-700: #EAD7AE;
+    --color-indigo-800: #F0E2C4;
+    --color-indigo-900: #F6EDDA;
+    --color-indigo-950: #FAF5EA;
     --color-red-50: oklch(25.8% 0.092 26.042);
     --color-red-100: oklch(39.6% 0.141 25.723);
     --color-red-200: oklch(44.4% 0.177 26.899);

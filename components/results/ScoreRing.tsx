@@ -31,13 +31,13 @@ export function ScoreRing({ score, label, size = 72, className }: ScoreRingProps
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className="size-full -rotate-90">
-        <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="10" className="stroke-stone-200" />
+        <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="6" className="stroke-stone-200" />
         <circle
           cx="50"
           cy="50"
           r={radius}
           fill="none"
-          strokeWidth="10"
+          strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - value / 100)}
@@ -46,7 +46,7 @@ export function ScoreRing({ score, label, size = 72, className }: ScoreRingProps
       </svg>
       <span
         aria-hidden="true"
-        className="absolute font-bold text-stone-900"
+        className="absolute font-display font-semibold italic text-stone-900"
         style={{ fontSize: size * 0.26 }}
       >
         {score}%

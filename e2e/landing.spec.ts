@@ -36,32 +36,27 @@ test("home page links to the analyzer and the sample", async ({ page }) => {
   await expect(page).toHaveURL("/analyze?sample=1");
 });
 
-test("the sidebar marks the current page and links the logo to the app home", async ({ page }) => {
+test("the masthead marks the current page and links the logo to the app home", async ({ page }) => {
   await page.goto("/history");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(nav.getByRole("link", { name: "History" })).toHaveAttribute("aria-current", "page");
   await expect(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("link", { name: "ResuFit home" })).toHaveAttribute("href", "/home");
 
-  await nav.getByRole("link", { name: "Compare jobs" }).click();
-  await expect(page).toHaveURL("/compare");
-  await expect(nav.getByRole("link", { name: "Compare jobs" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Analyze" }).click();
+  await expect(page).toHaveURL("/analyze");
+  await expect(nav.getByRole("link", { name: "Analyze" })).toHaveAttribute("aria-current", "page");
 
   await page.goto("/does-not-exist");
   await expect(page.getByRole("link", { name: "ResuFit home" })).toHaveAttribute("href", "/home");
 });
 
-test("cover letter and interview prep links explain they need an analysis first", async ({ page }) => {
-  await page.goto("/home");
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Cover letter" }).click();
-  await expect(page).toHaveURL("/analyze?view=cover-letter");
+test("the cover letter view explains it needs an analysis first", async ({ page }) => {
+  await page.goto("/analyze?view=cover-letter");
   await expect(page.getByText(/Analyze a resume first, then you can write a cover letter/)).toBeVisible();
-  await expect(
-    page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Cover letter" }),
-  ).toHaveAttribute("aria-current", "page");
 });
 
-test("phones get a menu button instead of the sidebar", async ({ page }) => {
+test("phones get a menu button instead of the tab bar", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/home");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
@@ -71,7 +66,7 @@ test("phones get a menu button instead of the sidebar", async ({ page }) => {
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await menu.click();
   await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
-  await nav.getByRole("link", { name: "Tracker" }).click();
-  await expect(page).toHaveURL("/tracker");
+  await nav.getByRole("link", { name: "History" }).click();
+  await expect(page).toHaveURL("/history");
   await expect(nav).toHaveCount(0);
 });
