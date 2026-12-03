@@ -14,7 +14,7 @@ Job seekers tailor the same resume to many jobs. AI tools can help, but they ten
 4. **Learn:** turn missing skills into a plan with official documentation and a practice project based on the user's own work.
 5. **Apply:** track applications, follow-ups (with calendar export), and response rate.
 
-It is an installable web app that works offline for browser-stored features, supports dark mode, and keeps all personal data in the user's browser with backup, restore, and delete controls.
+It is an installable web app that works offline for browser-stored features and keeps all personal data in the user's browser with backup, restore, and delete controls.
 
 ## Key design decisions
 

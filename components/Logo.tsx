@@ -1,17 +1,18 @@
 interface LogoProps {
   size?: number;
   iconOnly?: boolean;
-  /** "onDark" keeps the wordmark light on the navy sidebar in both themes. */
+  /** "onDark" keeps the mark light on an ink-dark panel in both themes. */
   tone?: "default" | "onDark";
   className?: string;
 }
 
-export function Logo({
-  size = 32,
-  iconOnly = false,
-  tone = "default",
-  className,
-}: LogoProps) {
+/** A folded resume sheet with a red-pen tick, and a serif wordmark. */
+export function Logo({ size = 32, iconOnly = false, tone = "default", className }: LogoProps) {
+  const onDark = tone === "onDark";
+  const sheet = onDark ? "#F6F1E7" : "var(--card)";
+  const ink = onDark ? "#F6F1E7" : "var(--foreground)";
+  const lines = onDark ? "#2A1E20" : "var(--foreground)";
+  const pen = onDark ? "#E6CF9E" : "var(--primary)";
   return (
     <span
       role="img"
@@ -27,28 +28,23 @@ export function Logo({
         className="shrink-0"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect
-          x="0.5"
-          y="0.5"
-          width="119"
-          height="119"
-          rx="28"
-          fill="#0B1020"
-          stroke="#1E293B"
-        />
         <path
-          d="M36 90 V30 H56 L68 42 V50 Q68 62 56 62 H36"
-          fill="none"
-          stroke="#F8FAFC"
-          strokeWidth="12"
-          strokeLinecap="round"
+          d="M24 10 H76 L98 32 V106 Q98 110 94 110 H24 Q20 110 20 106 V14 Q20 10 24 10 Z"
+          fill={sheet}
+          stroke={ink}
+          strokeWidth="7"
           strokeLinejoin="round"
         />
-        <path d="M56 24 L74 42 H62 Q56 42 56 36 Z" fill="#818CF8" />
-        <polyline
-          points="50,62 62,84 92,48"
+        <path d="M76 10 V32 H98" fill="none" stroke={ink} strokeWidth="7" strokeLinejoin="round" />
+        <g stroke={lines} strokeWidth="7" strokeLinecap="round" opacity="0.85">
+          <line x1="34" y1="34" x2="62" y2="34" />
+          <line x1="34" y1="50" x2="80" y2="50" />
+          <line x1="34" y1="66" x2="58" y2="66" />
+        </g>
+        <path
+          d="M44 84 L62 100 L112 46"
           fill="none"
-          stroke="#22D3EE"
+          stroke={pen}
           strokeWidth="12"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -56,20 +52,10 @@ export function Logo({
       </svg>
       {!iconOnly && (
         <span
-          className={`whitespace-nowrap font-bold ${tone === "onDark" ? "" : "text-slate-900"}`}
-          style={{
-            fontSize: size * 0.72,
-            letterSpacing: "-0.04em",
-            color: tone === "onDark" ? "#F8FAFC" : undefined,
-          }}
+          className="whitespace-nowrap font-display font-semibold"
+          style={{ fontSize: size * 0.78, letterSpacing: "-0.03em", color: ink, lineHeight: 1 }}
         >
-          Resu
-          <span
-            className={tone === "onDark" ? undefined : "text-cyan-700"}
-            style={{ color: tone === "onDark" ? "#22D3EE" : undefined }}
-          >
-            Fit
-          </span>
+          Resu<span className="italic" style={{ color: pen }}>fit</span>
         </span>
       )}
     </span>

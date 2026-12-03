@@ -1,237 +1,300 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import {
-  ArrowDown,
-  BriefcaseBusiness,
+  ArrowRight,
   CircleCheck,
-  ClipboardList,
   Columns3,
   FileText,
   GraduationCap,
   Mail,
   PenLine,
   ShieldCheck,
-  Sparkles,
   Target,
-  Upload,
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { MatchDemo } from "@/components/landing/MatchDemo";
+import { FitVisual } from "@/components/landing/FitVisual";
 import { LandingAuthLinks } from "@/components/landing/LandingAuthLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "ResuFit – AI resume analyzer" },
 };
 
-type Float = { className: string; tilt?: number; delay?: number };
-
-const ICON_TILES: (Float & { icon: LucideIcon; color: string })[] = [
-  { icon: FileText, color: "text-indigo-600", className: "left-[4%] top-[6%]" },
-  { icon: Mail, color: "text-amber-600", className: "left-[40%] top-[4%]", delay: 1.2 },
-  { icon: Target, color: "text-indigo-600", className: "left-[16%] top-[24%]", delay: 2.1 },
-  { icon: Sparkles, color: "text-indigo-600", className: "left-[42%] top-[44%]", delay: 0.6 },
-  { icon: CircleCheck, color: "text-green-600", className: "left-[3%] top-[52%]", delay: 1.7 },
-  { icon: BriefcaseBusiness, color: "text-green-700", className: "left-[14%] top-[70%]", delay: 2.6 },
-  { icon: PenLine, color: "text-indigo-600", className: "left-[40%] top-[78%]", delay: 0.9 },
-  { icon: GraduationCap, color: "text-indigo-600", className: "left-[54%] top-[8%]", delay: 1.5 },
-  { icon: ClipboardList, color: "text-cyan-700", className: "right-[3%] top-[34%]", delay: 0.3 },
-  { icon: Mail, color: "text-indigo-600", className: "left-[53%] top-[60%]", delay: 2.3 },
-  { icon: Target, color: "text-green-600", className: "right-[18%] top-[80%]", delay: 1.1 },
+const STATS = [
+  ["6", "ATS checks on every resume"],
+  ["3", "jobs compared side by side"],
+  ["0", "invented skills or numbers"],
+  ["100%", "of your history kept in your browser"],
 ];
-
-const CHIPS: (Float & { label: string; dot: string; tone: string })[] = [
-  { label: "Docker — To learn", dot: "bg-amber-500", tone: "bg-amber-50 ring-amber-200", className: "left-[2%] top-[34%]", tilt: -2 },
-  { label: "React — Matched", dot: "bg-green-500", tone: "bg-white ring-stone-200", className: "left-[2%] top-[76%]", delay: 1.4 },
-  { label: "Invented metric — Blocked", dot: "bg-red-500", tone: "bg-red-50 ring-red-200", className: "left-[14%] top-[88%]", tilt: 2, delay: 0.8 },
-  { label: "Bullet rewritten", dot: "bg-indigo-500", tone: "bg-white ring-indigo-200", className: "right-[4%] top-[8%]", tilt: -1, delay: 2 },
-  { label: "ATS check — 88/100", dot: "bg-cyan-500", tone: "bg-white ring-stone-200", className: "left-[52%] top-[90%]", delay: 0.4 },
-  { label: "Cover letter — Ready", dot: "bg-green-500", tone: "bg-green-50 ring-green-200", className: "right-[6%] top-[88%]", delay: 1.8 },
-  { label: "TypeScript — Matched", dot: "bg-green-500", tone: "bg-white ring-stone-200", className: "right-[22%] top-[16%]", tilt: 1, delay: 2.4 },
-];
-
-function floatStyle({ tilt = 0, delay = 0 }: Float): CSSProperties {
-  return { "--tilt": `${tilt}deg`, transform: `rotate(${tilt}deg)`, animationDelay: `${delay}s` } as CSSProperties;
-}
 
 const STEPS = [
-  { icon: Upload, title: "Upload your resume", detail: "PDF or DOCX. We read your skills, projects and experience." },
-  { icon: FileText, title: "Paste the job", detail: "ResuFit pulls out the must-have and nice-to-have skills." },
-  { icon: Target, title: "Get an honest fit", detail: "A match score, what's missing, and better wording for what's true." },
+  ["Upload", "Add your resume as a PDF or DOCX file."],
+  ["Paste", "Drop in the job description you're aiming for."],
+  ["Review", "See your match, gaps, and ATS check in seconds."],
+  ["Apply", "Download a tailored resume and cover letter."],
 ];
 
-const FEATURES: { icon: LucideIcon; title: string; detail: string }[] = [
-  { icon: Target, title: "Match score & ATS check", detail: "Rule-based and repeatable, so you can see exactly why you scored what you did." },
-  { icon: PenLine, title: "Honest bullet rewrites", detail: "Accept or reject each rewrite. Numbers, skills and tools are checked against your resume." },
-  { icon: FileText, title: "Tailored resume PDF", detail: "A clean one-column resume for each job, ready for applicant tracking systems." },
-  { icon: Mail, title: "Cover letter & interview prep", detail: "Grounded in your real projects, with practice mode for answers." },
-  { icon: Columns3, title: "Compare jobs", detail: "Rank one resume against up to three roles and find the skills that unlock most." },
-  { icon: GraduationCap, title: "Learning plan & tracker", detail: "Official docs for every gap, plus a tracker for applications and follow-ups." },
+const FEATURES: { icon: LucideIcon; title: string; detail: string; wide?: boolean }[] = [
+  {
+    icon: Target,
+    title: "A score you can explain",
+    detail:
+      "Match scores and ATS checks are rule-based, so the same resume and job always give the same result, and you can see why.",
+    wide: true,
+  },
+  { icon: PenLine, title: "Rewrites you approve", detail: "Accept or reject every suggested bullet." },
+  { icon: FileText, title: "Tailored resume", detail: "One clean column, ready to save as PDF." },
+  { icon: Mail, title: "Cover letter & interview prep", detail: "Built only from what's on your resume." },
+  { icon: Columns3, title: "Compare jobs", detail: "Rank up to three roles for one resume." },
+  {
+    icon: GraduationCap,
+    title: "Close the gaps",
+    detail:
+      "A learning plan with official docs for each missing skill, plus a tracker for applications and follow-ups.",
+    wide: true,
+  },
 ];
+
+const FAQS = [
+  [
+    "Does ResuFit make things up?",
+    "No. Every generated sentence is checked against your resume. Rewrites that add numbers, skills, or tools you don't have are rejected or kept as your original wording.",
+  ],
+  [
+    "Where is my data stored?",
+    "Your resume is sent to the AI provider to create the analysis and isn't stored by ResuFit. Your history, tracker, and learning progress stay in your browser, and you can back them up or delete them at any time.",
+  ],
+  ["Which files can I upload?", "PDF and DOCX files up to 5 MB with selectable text. Scanned images aren't supported."],
+  ["Is it free?", "Yes. Create an account and start analyzing."],
+];
+
+const SECTION_LINKS = [
+  ["#how-it-works", "How it works"],
+  ["#features", "Features"],
+  ["#faq", "FAQ"],
+];
+
+function Kicker({ number, children }: { number: string; children: string }) {
+  return (
+    <p className="font-mono text-xs uppercase tracking-[0.16em] text-indigo-700">
+      § {number} — {children}
+    </p>
+  );
+}
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-1 flex-col bg-stone-50">
-      <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
-          <Link
-            href="/"
-            aria-label="ResuFit home"
-            className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-          >
-            <Logo size={30} />
-          </Link>
-          <nav aria-label="Account" className="flex flex-row-reverse flex-wrap items-center gap-2 sm:gap-3">
-            <LandingAuthLinks />
-          </nav>
+    <div className="flex flex-1 flex-col">
+      <section className="relative">
+        <header className="mx-auto max-w-6xl px-4 pt-5 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4">
+            <Link
+              href="/"
+              aria-label="ResuFit home"
+              className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Logo size={32} />
+            </Link>
+            <nav
+              aria-label="Sections"
+              className="hidden items-center gap-7 font-mono text-xs uppercase tracking-[0.12em] text-stone-700 md:flex"
+            >
+              {SECTION_LINKS.map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="rounded hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <nav aria-label="Account" className="flex items-center gap-2">
+              <LandingAuthLinks />
+            </nav>
+          </div>
+          <div className="flex justify-between border-y-[3px] border-double border-stone-300 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <span>The honest resume review</span>
+            <span className="hidden sm:inline">Free · PDF or DOCX · Works on your phone</span>
+          </div>
+        </header>
+
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
+          <div>
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-indigo-700">
+              <ShieldCheck aria-hidden="true" className="size-4" />
+              Honest AI resume analyzer
+            </p>
+            <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-tight text-stone-900 sm:text-7xl">
+              See how well you <em className="text-indigo-600">fit</em>{" "}
+              <span className="marker">before you apply.</span>
+            </h1>
+            <p className="mt-7 max-w-lg text-lg leading-8 text-stone-700">
+              ResuFit compares your resume with any job description, shows the skills you match and
+              the ones you&apos;re missing, and helps you say what&apos;s true more clearly.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <LandingAuthLinks size="large" />
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-700">
+              {["Free to use", "PDF or DOCX", "Works on your phone"].map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <CircleCheck aria-hidden="true" className="size-4 text-indigo-600" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <FitVisual />
         </div>
-      </header>
+      </section>
 
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-linear-to-br from-indigo-50/60 via-stone-50 to-cyan-50/60">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
-            <div className="absolute inset-y-0 left-1/2 hidden w-px bg-stone-200 lg:block" />
-            {ICON_TILES.map(({ icon: Icon, color, ...float }, index) => (
-              <span
-                key={index}
-                style={floatStyle(float)}
-                className={`absolute inline-flex size-13 items-center justify-center rounded-2xl bg-white shadow-lg shadow-indigo-100 ring-1 ring-stone-200 motion-safe:animate-float ${float.className}`}
-              >
-                <Icon className={`size-6 ${color}`} />
-              </span>
-            ))}
-            {CHIPS.map(({ label, dot, tone, ...float }) => (
-              <span
+        <section aria-label="ResuFit in numbers" className="border-y border-stone-200 bg-indigo-50">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:px-8 lg:grid-cols-4">
+            {STATS.map(([value, label], index) => (
+              <div
                 key={label}
-                style={floatStyle(float)}
-                className={`absolute hidden items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 shadow-md ring-1 motion-safe:animate-float lg:inline-flex ${tone} ${float.className}`}
+                className={`flex flex-col-reverse py-9 pr-6 ${index ? "lg:border-l lg:border-stone-200 lg:pl-8" : ""}`}
               >
-                <span className={`size-2 rounded-full ${dot}`} />
-                {label}
-              </span>
-            ))}
-          </div>
-
-          <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-12 px-4 py-16 sm:px-8 lg:grid-cols-2">
-            <div className="flex flex-col items-center text-center">
-              <span className="inline-flex size-20 items-center justify-center rounded-3xl bg-white shadow-xl shadow-indigo-200/60 ring-1 ring-stone-200">
-                <Logo size={56} iconOnly />
-              </span>
-              <h1 className="mt-6 font-display text-7xl leading-none tracking-tight text-stone-900 sm:text-8xl">
-                Resu
-                <span className="bg-linear-to-r from-indigo-600 to-cyan-600 bg-clip-text pr-2 italic text-transparent">
-                  Fit
-                </span>
-              </h1>
-              <p className="mt-5 text-xl font-semibold text-stone-900">
-                Not every job wants the same resume.
-              </p>
-              <p className="mt-3 max-w-md leading-7 text-stone-600">
-                Paste a job description and see exactly where your resume fits, what&apos;s
-                missing, and how to say it better, without inventing a single thing.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <LandingAuthLinks size="large" />
+                <dt className="mt-1 text-sm text-stone-600">{label}</dt>
+                <dd className="font-display text-5xl font-semibold italic text-indigo-700">{value}</dd>
               </div>
-              <a
-                href="#how-it-works"
-                className="mt-12 inline-flex flex-col items-center gap-2 rounded-lg text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-              >
-                Scroll to explore
-                <span className="inline-flex size-8 items-center justify-center rounded-full ring-1 ring-stone-300 motion-safe:animate-bounce">
-                  <ArrowDown aria-hidden="true" className="size-4" />
-                </span>
-              </a>
-            </div>
-
-            <div className="flex justify-center">
-              <MatchDemo />
-            </div>
-          </div>
+            ))}
+          </dl>
         </section>
 
-        <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20 px-4 py-20 sm:px-8">
+        <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-6 px-4 py-24 sm:px-8">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">How it works</p>
-            <h2 id="how-heading" className="mt-3 text-center font-display text-5xl text-stone-900">
-              Three steps to a better fit
+            <Kicker number="01">How it works</Kicker>
+            <h2
+              id="how-heading"
+              className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl"
+            >
+              From job post to application in four steps
             </h2>
-            <ol className="mt-12 grid gap-5 md:grid-cols-3">
-              {STEPS.map(({ icon: Icon, title, detail }, index) => (
-                <li key={title} className="relative rounded-3xl bg-white p-7 ring-1 ring-stone-200">
-                  <span className="absolute right-6 top-5 font-display text-5xl text-indigo-100">
+            <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
+              {STEPS.map(([title, detail], index) => (
+                <li key={title} className="border-t-2 border-indigo-200 pt-5">
+                  <span className="font-display text-6xl font-semibold italic leading-none text-indigo-600">
                     {index + 1}
                   </span>
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
-                    <Icon aria-hidden="true" className="size-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-stone-900">{title}</h3>
-                  <p className="mt-2 leading-7 text-stone-600">{detail}</p>
+                  <h3 className="mt-4 text-2xl font-semibold text-stone-900">{title}</h3>
+                  <p className="mt-2 text-stone-600">{detail}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section aria-labelledby="features-heading" className="px-4 pb-20 sm:px-8">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">Features</p>
-            <h2 id="features-heading" className="mt-3 text-center font-display text-5xl text-stone-900">
-              Everything for the application
-            </h2>
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(({ icon: Icon, title, detail }) => (
-                <li key={title} className="rounded-3xl bg-white p-7 ring-1 ring-stone-200 transition-shadow hover:shadow-lg">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-linear-to-br from-indigo-50 to-cyan-50 text-indigo-700">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <h3 className="mt-4 font-bold text-stone-900">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-stone-600">{detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section aria-labelledby="honest-heading" className="px-4 pb-20 sm:px-8">
-          <div className="mx-auto grid max-w-6xl gap-8 rounded-3xl bg-sidebar p-8 text-sidebar-foreground sm:p-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <section aria-labelledby="rewrite-heading" className="border-y border-stone-300 bg-stone-100 px-4 py-24 sm:px-8">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
             <div>
-              <ShieldCheck aria-hidden="true" className="size-10 text-[#67E8F9]" />
-              <h2 id="honest-heading" className="mt-4 font-display text-5xl text-sidebar-accent-foreground">
-                Honest by design
+              <Kicker number="02">Rewrites</Kicker>
+              <h2 id="rewrite-heading" className="mt-3 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+                Stronger bullets. <em className="text-indigo-600">Same facts.</em>
               </h2>
-              <p className="mt-3 leading-7">
-                AI tools love to invent metrics and skills. ResuFit checks every generated sentence
-                against your resume before you see it.
+              <p className="mt-5 text-lg leading-8 text-stone-700">
+                AI tools love to turn &ldquo;15 APIs&rdquo; into &ldquo;20+&rdquo;. ResuFit checks every
+                rewrite against your resume, so numbers, skills, and tools stay exactly as true as
+                you wrote them.
+              </p>
+              <ul className="mt-6 grid gap-3">
+                {[
+                  "Numbers that aren't in your resume are rejected",
+                  "Missing skills are never claimed",
+                  "Only tools already in the project are mentioned",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-stone-800">
+                    <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-green-700" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="ruled rotate-1 rounded-sm border border-stone-300 bg-card p-8 sheet">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-stone-600">Before</p>
+              <p className="mt-1 text-lg leading-8 text-stone-600 line-through decoration-indigo-600 decoration-2">
+                Worked on the backend for a student events app.
+              </p>
+              <p className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-indigo-700">
+                <ArrowRight aria-hidden="true" className="size-4" />
+                After
+              </p>
+              <p className="mt-1 font-display text-xl italic leading-8 text-stone-900">
+                Built Node.js and Express REST endpoints to manage campus events and sign-ups.
+              </p>
+              <p className="mt-6 inline-flex items-center gap-1.5 rounded-sm bg-green-50 px-2.5 py-1 font-mono text-xs font-medium text-green-800 ring-1 ring-green-300">
+                <CircleCheck aria-hidden="true" className="size-3.5" />
+                Tools and facts match your resume
               </p>
             </div>
-            <ul className="grid gap-3">
-              {[
-                "Numbers that aren't in your resume are rejected.",
-                "Skills you're missing are never claimed.",
-                "Rewrites only use tools already in that project.",
-                "Your history and tracker stay in your browser.",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 rounded-2xl bg-sidebar-accent px-4 py-3 text-sidebar-accent-foreground">
-                  <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#86EFAC]" />
-                  {item}
+          </div>
+        </section>
+
+        <section id="features" aria-labelledby="features-heading" className="scroll-mt-6 px-4 py-24 sm:px-8">
+          <div className="mx-auto max-w-6xl">
+            <Kicker number="03">Features</Kicker>
+            <h2 id="features-heading" className="mt-3 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+              One place for the whole application
+            </h2>
+            <ul className="mt-12 grid border-l border-t border-stone-200 md:grid-cols-3">
+              {FEATURES.map(({ icon: Icon, title, detail, wide }) => (
+                <li
+                  key={title}
+                  className={`border-b border-r border-stone-200 p-8 ${wide ? "bg-indigo-50 md:col-span-2" : "bg-card"}`}
+                >
+                  <Icon aria-hidden="true" className="size-7 text-indigo-600" strokeWidth={1.5} />
+                  <h3 className="mt-5 text-2xl font-semibold text-stone-900">{title}</h3>
+                  <p className="mt-2 leading-7 text-stone-700">{detail}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section aria-labelledby="cta-heading" className="px-4 pb-16 text-center sm:px-8">
-          <h2 id="cta-heading" className="font-display text-5xl text-stone-900 sm:text-6xl">
-            Your next application,{" "}
-            <span className="italic text-indigo-700">fitted.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-stone-600">
-            Free to use. Create an account in seconds and analyze your first resume.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <LandingAuthLinks size="large" />
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="scroll-mt-6 border-t border-stone-300 bg-stone-100 px-4 py-24 sm:px-8"
+        >
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr]">
+            <div>
+              <Kicker number="04">FAQ</Kicker>
+              <h2 id="faq-heading" className="mt-3 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+                Questions
+              </h2>
+            </div>
+            <div className="divide-y divide-stone-200 border-y border-stone-300">
+              {FAQS.map(([question, answer]) => (
+                <details key={question} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded font-display text-xl font-semibold text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    {question}
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-2xl text-indigo-600 transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 leading-7 text-stone-700">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="cta-heading" className="px-4 py-24 sm:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 border-y-[3px] border-double border-stone-300 py-14 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 id="cta-heading" className="text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+                Ready for your <em className="text-indigo-600">next</em> application?
+              </h2>
+              <p className="mt-3 text-stone-700">Create a free account and analyze your first resume in minutes.</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <LandingAuthLinks size="large" />
+            </div>
           </div>
         </section>
       </main>

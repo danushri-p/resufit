@@ -4,16 +4,10 @@ import { Suspense, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
-  ClipboardList,
-  Columns3,
-  FileText,
-  GraduationCap,
   History,
   House,
   LogOut,
-  Mail,
   Menu,
-  MessagesSquare,
   ScanSearch,
   Settings,
   X,
@@ -36,18 +30,16 @@ const MAIN_ITEMS: NavItem[] = [
   { href: "/home", label: "Home", icon: House },
   { href: "/analyze", label: "Analyze", icon: ScanSearch },
   { href: "/history", label: "History", icon: History },
-  { href: "/compare", label: "Compare jobs", icon: Columns3 },
-  { href: "/tracker", label: "Tracker", icon: ClipboardList },
-  { href: "/analyze?view=cover-letter", label: "Cover letter", icon: Mail, view: "cover-letter" },
-  { href: "/analyze?view=interview", label: "Interview prep", icon: MessagesSquare, view: "interview" },
-  { href: "/resume", label: "Tailored resume", icon: FileText },
-  { href: "/learn", label: "Learning plan", icon: GraduationCap },
 ];
 
 const NAV_VIEWS = new Set(MAIN_ITEMS.flatMap((item) => (item.view ? [item.view] : [])));
 
 const ITEM_CLASS =
-  "flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring";
+  "flex min-h-10 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring";
+
+/** Desktop masthead tabs: mono small caps, with a red-pen underline on the current page. */
+const TAB_CLASS =
+  "relative flex h-11 items-center gap-2 whitespace-nowrap px-1 font-mono text-[0.72rem] font-medium uppercase tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:transition-colors";
 
 function isActive(item: NavItem, pathname: string, view: string | null): boolean {
   const path = item.href.split("?")[0];
@@ -89,6 +81,87 @@ function NavLinks({ view, onNavigate }: { view: string | null; onNavigate?: () =
 function NavLinksWithView({ onNavigate }: { onNavigate?: () => void }) {
   const view = useSearchParams().get("view");
   return <NavLinks view={view} onNavigate={onNavigate} />;
+}
+
+function TabLinks({ view }: { view: string | null }) {
+  const pathname = usePathname();
+  return (
+    <ul className="flex gap-8">
+      {MAIN_ITEMS.map((item, index) => {
+        const active = isActive(item, pathname, view);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`${TAB_CLASS} ${
+                active
+                  ? "text-stone-900 after:bg-indigo-600"
+                  : "text-stone-600 after:bg-transparent hover:text-stone-900 hover:after:bg-stone-300"
+              }`}
+            >
+              <span aria-hidden="true" className={active ? "text-indigo-600" : "text-stone-400"}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function TabLinksWithView() {
+  const view = useSearchParams().get("view");
+  return <TabLinks view={view} />;
+}
+
+function Dateline() {
+  return (
+    <p className="hidden border-l border-stone-300 pl-6 font-mono text-xs uppercase tracking-[0.12em] text-stone-600 xl:block">
+      The honest resume review
+    </p>
+  );
+}
+
+function DesktopAccount() {
+  const pathname = usePathname();
+  const { user } = useUser();
+  const link =
+    "inline-flex min-h-9 items-center gap-2 rounded-md px-2.5 text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  return (
+    <div className="flex items-center gap-1">
+      <Link href="/data" aria-current={pathname === "/data" ? "page" : undefined} className={`${link} aria-[current=page]:text-indigo-700`}>
+        <Settings aria-hidden="true" className="size-4" />
+        Your data
+      </Link>
+      <InstallAppButton className={link} />
+      {user && (
+        <div className="ml-2 flex items-center gap-2 border-l border-stone-300 pl-3">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-8 items-center justify-center rounded-full bg-indigo-100 font-display text-sm font-semibold text-stone-900"
+          >
+            {user.name
+              .split(/\s+/)
+              .slice(0, 2)
+              .map((part) => part.charAt(0).toUpperCase())
+              .join("")}
+          </span>
+          <span className="max-w-40 truncate text-sm font-medium text-stone-800">{user.name}</span>
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="inline-flex size-9 items-center justify-center rounded-md text-stone-600 hover:bg-stone-100 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <LogOut aria-hidden="true" className="size-4" />
+            <span className="sr-only">Log out</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function UserMenu() {
@@ -177,16 +250,26 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col gap-6 overflow-y-auto bg-sidebar px-4 py-6 lg:flex print:hidden">
-        <Link
-          href="/home"
-          aria-label="ResuFit home"
-          className="inline-flex rounded-lg px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-        >
-          <Logo size={30} tone="onDark" />
-        </Link>
-        <SidebarContent />
-      </aside>
+      <header className="sticky top-0 z-30 hidden border-b border-stone-200 bg-background/90 backdrop-blur lg:block print:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-8 pt-4 pb-3">
+          <div className="flex items-center gap-6">
+            <Link
+              href="/home"
+              aria-label="ResuFit home"
+              className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Logo size={30} />
+            </Link>
+            <Dateline />
+          </div>
+          <DesktopAccount />
+        </div>
+        <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto overflow-y-hidden border-t border-stone-200 px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Suspense fallback={<TabLinks view={null} />}>
+            <TabLinksWithView />
+          </Suspense>
+        </nav>
+      </header>
 
       <div className="sticky top-0 z-30 bg-sidebar lg:hidden print:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -218,7 +301,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </div>
 
-      <div id="content" className="flex min-h-screen min-w-0 flex-col lg:pl-64 print:min-h-0 print:pl-0">
+      <div id="content" className="flex min-h-screen min-w-0 flex-col print:min-h-0">
         {children}
       </div>
     </>
