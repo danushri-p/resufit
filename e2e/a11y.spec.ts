@@ -157,7 +157,10 @@ test("not-found page has no serious or critical accessibility violations", async
 });
 
 test.describe("dark mode", () => {
-  test.use({ colorScheme: "dark" });
+  // Dark mode is an explicit choice saved in the browser.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("resufit:theme", "dark"));
+  });
 
   test("landing, tracker and data pages have no serious or critical violations", async ({ page }) => {
     await page.goto("/");

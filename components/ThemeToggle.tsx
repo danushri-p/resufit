@@ -5,13 +5,11 @@ import {
   THEME_PREFERENCES,
   applyTheme,
   readThemePreference,
-  resolveTheme,
   saveThemePreference,
   type ThemePreference,
 } from "@/lib/theme";
 
 const LABELS: Record<ThemePreference, string> = {
-  system: "System",
   light: "Light",
   dark: "Dark",
 };
@@ -25,13 +23,7 @@ export function ThemeToggle() {
   }, []);
 
   useEffect(() => {
-    if (!preference) return;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => applyTheme(resolveTheme(preference, media.matches));
-    update();
-    if (preference !== "system") return;
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    if (preference) applyTheme(preference);
   }, [preference]);
 
   function choose(next: ThemePreference) {

@@ -3,7 +3,6 @@ import {
   THEME_INIT_SCRIPT,
   isThemePreference,
   readThemePreference,
-  resolveTheme,
   saveThemePreference,
 } from "@/lib/theme";
 
@@ -40,40 +39,40 @@ function runInitScript(stored: string | null, systemDark: boolean): boolean {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("theme", () => {
-  it("resolves the system preference", () => {
-    expect(resolveTheme("system", true)).toBe("dark");
-    expect(resolveTheme("system", false)).toBe("light");
-    expect(resolveTheme("dark", false)).toBe("dark");
-    expect(resolveTheme("light", true)).toBe("light");
-  });
-
   it("validates stored preferences", () => {
     expect(isThemePreference("dark")).toBe(true);
+    expect(isThemePreference("light")).toBe(true);
+    expect(isThemePreference("system")).toBe(false);
     expect(isThemePreference("purple")).toBe(false);
     expect(isThemePreference(null)).toBe(false);
   });
 
-  it("reads and saves the preference, storing nothing for system", () => {
+  it("defaults to light and stores only a dark choice", () => {
     const store = stubStorage();
-    expect(readThemePreference()).toBe("system");
+    expect(readThemePreference()).toBe("light");
     saveThemePreference("dark");
     expect(readThemePreference()).toBe("dark");
-    saveThemePreference("system");
+    saveThemePreference("light");
     expect(store.size).toBe(0);
+    // Old "system" values and junk fall back to light.
+    stubStorage({ "resufit:theme": "system" });
+    expect(readThemePreference()).toBe("light");
     stubStorage({ "resufit:theme": "neon" });
-    expect(readThemePreference()).toBe("system");
+    expect(readThemePreference()).toBe("light");
   });
 
-  it("falls back to system when storage is blocked", () => {
+  it("falls back to light when storage is blocked", () => {
     stubStorage({}, true);
-    expect(readThemePreference()).toBe("system");
+    expect(readThemePreference()).toBe("light");
     expect(() => saveThemePreference("dark")).not.toThrow();
   });
 
-  it("applies dark mode before paint from the inline script", () => {
+  it("applies dark mode before paint only for a saved dark choice", () => {
     expect(runInitScript("dark", false)).toBe(true);
     expect(runInitScript("light", true)).toBe(false);
-    expect(runInitScript(null, true)).toBe(true);
+    // A dark system setting no longer switches the app to dark.
+    expect(runInitScript(null, true)).toBe(false);
     expect(runInitScript(null, false)).toBe(false);
+    expect(runInitScript("system", true)).toBe(false);
   });
 });

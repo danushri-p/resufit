@@ -8,14 +8,12 @@ test.beforeEach(async ({ page }) => {
   await mockAI(page);
 });
 
-test("follows the system color scheme by default", async ({ page }) => {
+test("starts light even when the system prefers dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  expect(await isDark(page)).toBe(true);
-  await expect(page.getByRole("button", { name: "System" })).toHaveAttribute("aria-pressed", "true");
-
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect.poll(() => isDark(page)).toBe(false);
+  await expect(page.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
+  expect(await isDark(page)).toBe(false);
+  await expect(page.getByRole("group", { name: "Color theme" }).getByRole("button")).toHaveCount(2);
 });
 
 test("remembers an explicit choice across pages and reloads", async ({ page }) => {
@@ -45,7 +43,8 @@ test("applies dark mode before the app's JavaScript runs (no white flash)", asyn
 });
 
 test("printed resumes stay light in dark mode", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("resufit:theme", "dark"));
   await completeSampleAnalysis(page);
   await page.getByRole("button", { name: "Build tailored resume" }).click();
   const preview = page.getByRole("article", { name: "Resume preview" });

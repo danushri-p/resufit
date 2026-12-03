@@ -130,7 +130,7 @@ test("captures the README screenshots", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search history" }).waitFor();
   await capture(page, "history");
 
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.evaluate(() => localStorage.setItem("resufit:theme", "dark"));
   await page.goto("/");
   await page.getByRole("heading", { level: 1, name: "ResuFit" }).waitFor();
   await capture(page, "dark");
